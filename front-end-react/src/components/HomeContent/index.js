@@ -1,8 +1,92 @@
-import {useEffect,useState} from 'react';
-import styles from '@/components/HomeContent/HomeContent.module.css';
-import PokemonCard from '../PokemonCard';
-import PokemonModal from '../PokemonModal';
-export default function HomeContent(){const[pokemons,setPokemons]=useState([]);const[selected,setSelected]=useState(null);
-useEffect(()=>{async function load(){const res=await fetch('https://pokeapi.co/api/v2/pokemon?limit=20');const data=await res.json();const list=await Promise.all(data.results.map(async(p)=>{const r=await fetch(p.url);const d=await r.json();return {name:d.name,image:d.sprites.other['official-artwork'].front_default}}));setPokemons(list)} load()},[])
-async function details(name){const res=await fetch('https://pokeapi.co/api/v2/pokemon/'+name);setSelected(await res.json())}
-return <div className={styles.homeContent}><div className={styles.listGamesCard}><div className={styles.title}><h2>Pokedex</h2></div><div className={styles.games}>{pokemons.map(p=><PokemonCard key={p.name} pokemon={p} onClick={details}/>)}</div></div><PokemonModal pokemon={selected} close={()=>setSelected(null)}/></div>}
+import { useEffect, useState } from "react";
+import axios from "axios";
+import styles from "@/components/HomeContent/HomeContent.module.css";
+import PokemonCard from "@/components/PokemonCard";
+import PokemonModal from "@/components/PokemonModal";
+import Loading from "@/components/Loading";
+
+const HomeContent = () => {
+  const [pokemons, setPokemons] = useState([]);
+  const [loading, setLoading]   = useState(true);
+  const [error, setError]       = useState(null);
+  const [selected, setSelected] = useState(null);
+  const [search, setSearch]     = useState("");
+
+  useEffect(() => {
+    axios
+      .get("http://localhost:4000/pokeapi")
+      .then((res) => setPokemons(res.data.pokemons))
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false));
+  }, []);
+
+  const filtered = pokemons.filter((p) =>
+    p.name.toLowerCase().includes(search.toLowerCase())
+  );
+
+  return (
+    <main className={styles.main}>
+
+      {/* HERO */}
+      <header className={styles.hero}>
+        <div className={styles.heroBg} />
+        <div className={styles.heroContent}>
+          {/* Logo MaxPokemon */}
+          <img
+            src="/images/maxpokemon_logo.svg"
+            alt="MaxPokemon"
+            className={styles.brandLogo}
+          />
+      
+      
+          <p className={styles.heroSubtitle}>Conheça o mundo de  Pokémon</p>
+        </div>
+      </header>
+
+     
+
+      {/* CONTEÚDO */}
+      <section className={styles.content}>
+        {loading && <Loading />}
+
+        {error && (
+          <div className={styles.errorWrap}>
+            <p className={styles.errorTitle}>Erro ao carregar</p>
+            <p className={styles.errorMsg}>{error}</p>
+            <p className={styles.errorHint}>
+              Verifique se a API está rodando em <code>http://localhost:4000</code>
+            </p>
+          </div>
+        )}
+
+       ' {!loading && !error && (
+          <div className={styles.pokemonGrid}>
+            {filtered.map((p) => (
+              <PokemonCard key={p.id} pokemon={p} onClick={setSelected} />
+            ))}
+            {filtered.length === 0 && (
+              <p className={styles.noResults}>
+                Nenhum Pokémon encontrado para &quot;{search}&quot;
+              </p>
+            )}
+          </div>
+        )}'
+      </section>
+
+      {/* MODAL */}
+      {selected && (
+        <PokemonModal pokemon={selected} onClose={() => setSelected(null)} />
+      )}
+
+      <footer className={styles.footer}>
+        <p>
+          Dados fornecidos pela{" "}
+          <a href="https://pokeapi.co" target="_blank" rel="noreferrer">PokéAPI</a>
+        </p>
+      </footer>
+
+    </main>
+  );
+};
+
+export default HomeContent;

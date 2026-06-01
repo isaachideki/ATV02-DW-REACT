@@ -1,7 +1,7 @@
 import userService from "../services/userService.js";
 import jwt from "jsonwebtoken";
 // JWTSecret
-const JWTSecret = "apigamessecret";
+const JWTSecret = "apipokemonssecret";
 
 // Cadastrando um usuário
 const createUser = async (req, res) => {

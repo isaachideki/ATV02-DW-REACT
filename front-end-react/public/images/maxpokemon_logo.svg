@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 160">
+  <defs>
+    <style>
+      .logo-text {
+        font-family: 'Arial Black', 'Arial Bold', Gadget, sans-serif;
+        font-weight: 900;
+        font-style: italic;
+      }
+    </style>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="3" dy="3" stdDeviation="2" flood-color="#000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <!-- Outline/stroke layer (black) -->
+  <text x="260" y="120" text-anchor="middle"
+        class="logo-text"
+        font-size="100"
+        fill="none"
+        stroke="#1a1a1a"
+        stroke-width="14"
+        stroke-linejoin="round"
+        filter="url(#shadow)">MaxPokemon</text>
+
+  <!-- Blue outer gradient fill -->
+  <defs>
+    <linearGradient id="blueGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3B6FE8"/>
+      <stop offset="50%" stop-color="#2255CC"/>
+      <stop offset="100%" stop-color="#1A3DA0"/>
+    </linearGradient>
+    <linearGradient id="yellowGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE44D"/>
+      <stop offset="50%" stop-color="#FFCC00"/>
+      <stop offset="100%" stop-color="#E6A800"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Yellow stroke outline -->
+  <text x="260" y="120" text-anchor="middle"
+        class="logo-text"
+        font-size="100"
+        fill="none"
+        stroke="#FFCC00"
+        stroke-width="8"
+        stroke-linejoin="round">MaxPokemon</text>
+
+  <!-- Main blue fill -->
+  <text x="260" y="120" text-anchor="middle"
+        class="logo-text"
+        font-size="100"
+        fill="url(#blueGrad)">MaxPokemon</text>
+
+  <!-- Shine highlight -->
+  <text x="260" y="120" text-anchor="middle"
+        class="logo-text"
+        font-size="100"
+        fill="none"
+        stroke="rgba(255,255,255,0.25)"
+        stroke-width="3"
+        stroke-linejoin="round">MaxPokemon</text>
+</svg>

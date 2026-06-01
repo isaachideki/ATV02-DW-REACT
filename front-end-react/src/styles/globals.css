@@ -1,87 +1,41 @@
-/* Início estilos gerais */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@400;500;600;700&display=swap');
 
-/* Importando fontes do Google Fonts (https://fonts.google.com) */
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Ubuntu:wght@400;500;700&display=swap");
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  text-decoration: none;
-}
-
+/* ── VARIÁVEIS ──────────────────────────────────── */
 :root {
-  --bg-color: #010101;
-  --bg-alpha: #01010166;
-  --primary-color: #2383f2;
-  --primary-alpha: #2383f249;
-  --primary-hover: #0a54a9;
-  --secondary-color: #fff;
-  --third-color: #060606;
-  --fourth-color: #121212;
-  --fourth-color-alpha: #12121280;
-  --label-color: #777;
+  --red:     #CC0000;
+  --red-dk:  #990000;
+  --red-lt:  #FF2222;
+  --black:   #0D0D0D;
+  --black-2: #1A1A1A;
+  --black-3: #252525;
+  --white:   #F5F5F5;
+  --white-2: #CCCCCC;
+  --border:  #2E2E2E;
+  --radius:  12px;
+  --shadow:  0 8px 32px rgba(0, 0, 0, 0.6);
 }
 
-::placeholder {
-  font-family: "Poppins";
-  color: var(--label-color);
+/* ── RESET ──────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 16px;
+  min-height: 100vh;
+  overflow-x: hidden;
 }
 
-.title {
-  font-family: "Poppins";
-  color: var(--secondary-color);
-  text-align: center;
-  margin-bottom: 1.5rem;
-}
-
-/* Início Form */
-input {
-  padding: 0.8rem;
-  margin-bottom: 0.5rem;
-  margin-top: 0.5rem;
-  border-radius: 0.3rem;
-}
-
-.formPrimary {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.inputPrimary {
-  font-family: "Poppins";
-  color: var(--fourth-color);
-  width: 100%;
-  border: none;
-}
-
-.inputPrimary:focus {
-  outline: 0.15rem solid var(--primary-color);
-}
-
-.btnPrimary {
-  font-family: "Poppins";
-  background-color: var(--primary-color);
-  color: var(--secondary-color);
-  height: 3rem;
-  width: 100%;
-  border: none;
-  cursor: pointer;
-}
-
-.btnPrimary:hover {
-  background-color: var(--primary-hover);
-}
-/* Fim Form */
-
-/* Fim estilos gerais */
-
-/* RESPONSIVIDADE */
-
-@media (max-width: 768px) {
-.title {
-  font-size: 0.8rem;
-}
+/* ── TYPE BADGE (global) ────────────────────────── */
+.type-badge {
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 20px;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
 }

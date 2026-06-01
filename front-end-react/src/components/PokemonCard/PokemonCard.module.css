@@ -1,1 +1,79 @@
-.card{background:#1f2937;color:#fff;padding:1rem;border-radius:12px;text-align:center;cursor:pointer}.card img{width:120px}.card:hover{transform:scale(.95)}
+.pokemonCard {
+  position: relative;
+  background: #1A1A1A;
+  border: 1px solid #2E2E2E;
+  border-radius: 12px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s, box-shadow 0.25s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 12px 14px;
+  gap: 10px;
+}
+
+.cardGlow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 30%, var(--accent, #CC0000) 0%, transparent 65%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.pokemonCard:hover {
+  transform: translateY(-6px) scale(1.02);
+  border-color: #CC0000;
+  box-shadow: 0 12px 40px rgba(204, 0, 0, 0.2);
+}
+.pokemonCard:hover .cardGlow { opacity: 0.08; }
+.pokemonCard:active { transform: translateY(-2px) scale(1.01); }
+
+.cardNumber {
+  align-self: flex-start;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.52rem;
+  color: #3A3A3A;
+}
+
+.cardImageWrap {
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cardImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+  transition: transform 0.3s;
+}
+.pokemonCard:hover .cardImage { transform: scale(1.1) translateY(-4px); }
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.cardName {
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  color: #F5F5F5;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.cardTypes {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: center;
+}

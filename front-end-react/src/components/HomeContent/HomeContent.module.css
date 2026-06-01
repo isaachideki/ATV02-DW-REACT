@@ -1,205 +1,189 @@
-/* Início conteúdo Home */
-.homeContent {
+.main {
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  width: 100%;
-  height: 100%;
 }
 
-.homeContent .listGamesCard {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 90%;
-  margin-top: 6rem;
-  margin-bottom: 6rem;
-  padding: 2rem;
-  background-color: var(--fourth-color-alpha);
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
-  border: solid 1px var(--primary-alpha);
-  border-radius: 0.5rem;
-}
-
-.homeContent .listGamesCard .title {
-  font-family: "Poppins";
-  color: var(--secondary-color);
+/* ── HERO ── */
+.hero {
+  position: relative;
+  padding: 48px 20px 40px;
   text-align: center;
-  margin-bottom: 1.5rem;
+  overflow: hidden;
 }
 
-.homeContent .listGamesCard .games {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
-  gap: 1rem 2.5rem;
+.heroBg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(204, 0, 0, 0.25) 0%, transparent 70%),
+    repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(204,0,0,0.04) 40px, rgba(204,0,0,0.04) 41px),
+    repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(204,0,0,0.04) 40px, rgba(204,0,0,0.04) 41px);
+  z-index: 0;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-family: "Poppins";
+  gap: 16px;
+}
+
+.brandLogo {
+  width: 340px;
+  max-width: 80vw;
+  filter: drop-shadow(0 4px 16px rgba(0,0,0,0.7));
+  animation: logoPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+@keyframes logoPop {
+  from { transform: scale(0.7); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+.pokeballIcon {
+  width: 56px;
+  height: 56px;
+  animation: spinSlow 6s linear infinite;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.heroSubtitle {
+  font-size: 1rem;
+  color: #CCCCCC;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ── SEARCH ── */
+.searchWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px 32px;
+}
+
+.searchBox {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: #CCCCCC;
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 14px 44px;
+  background: #1A1A1A;
+  border: 2px solid #2E2E2E;
+  border-radius: 8px;
+  color: #F5F5F5;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.searchInput::placeholder { color: #444; }
+.searchInput:focus {
+  border-color: #CC0000;
+  box-shadow: 0 0 0 3px rgba(204, 0, 0, 0.15);
+}
+
+.searchClear {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #555;
+  cursor: pointer;
   font-size: 0.8rem;
+  transition: color 0.2s;
+}
+.searchClear:hover { color: #CC0000; }
+
+.searchCount {
+  font-size: 0.8rem;
+  color: #444;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
 }
 
-.homeContent .listGamesCard .games img {
-  width: 80%;
-  padding-top: 1rem;
-  cursor: pointer;
+/* ── CONTENT ── */
+.content {
+  flex: 1;
+  padding: 0 20px 48px;
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
 }
 
-.homeContent .listGamesCard .games img:hover {
-  scale: 0.9;
-  transition: 0.3s;
+.pokemonGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(178px, 1fr));
+  gap: 18px;
 }
 
-.homeContent .listGamesCard .games h3 {
-  color: var(--primary-color);
-  margin-bottom: 0.5rem;
+.errorWrap {
+  text-align: center;
+  padding: 60px 20px;
+  border: 2px solid #CC0000;
+  border-radius: 12px;
+  background: rgba(204, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+.errorTitle {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.75rem;
+  color: #CC0000;
+}
+.errorMsg { color: #CCCCCC; font-size: 0.95rem; }
+.errorHint { color: #555; font-size: 0.85rem; }
+.errorHint code { color: #CC0000; background: rgba(204,0,0,0.1); padding: 2px 6px; border-radius: 4px; }
+
+.noResults {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  color: #444;
+  font-size: 1rem;
+  font-weight: 600;
 }
 
-.homeContent .listGamesCard .games li {
-  list-style: none;
-  color: var(--secondary-color);
-  margin-bottom: 0.1rem;
+.footer {
+  border-top: 1px solid #2E2E2E;
+  padding: 20px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #3A3A3A;
 }
+.footer a { color: #CC0000; text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
 
-.homeContent .listGamesCard .games .btnDel {
-  font-family: "Poppins";
-  font-size: 0.7rem;
-  background-color: var(--fourth-color);
-  color: var(--secondary-color);
-  height: 1.6rem;
-  width: 3rem;
-  border: none;
-  cursor: pointer;
-  border-radius: 0.2rem;
-  margin-right: 0.5rem;
-  margin-top: 0.3rem;
+@media (max-width: 600px) {
+  .pokemonGrid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+  .brandLogo { width: 240px; }
 }
-
-.homeContent .listGamesCard .games .btnEdit {
-  font-family: "Poppins";
-  font-size: 0.7rem;
-  background-color: var(--fourth-color);
-  color: var(--secondary-color);
-  height: 1.6rem;
-  width: 3rem;
-  border: none;
-  cursor: pointer;
-  border-radius: 0.2rem;
-  margin-top: 0.3rem;
-}
-
-.homeContent .listGamesCard .games .btnDel:hover {
-  background-color: #f22323;
-}
-
-.homeContent .listGamesCard .games .btnEdit:hover {
-  background-color: var(--primary-color);
-}
-
-/* Fim conteúdo Home */
-
-/* RESPONSIVIDADE */
-@media (max-width: 1200px) {
-  /* Início do conteúdo Home */
-  .homeContent .listGamesCard {
-    width: 100%;
-    height: 100%;
-    margin-top: 0;
-    margin-bottom: 0;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    border: none;
-    border-radius: none;
-  }
-
-  .homeContent .listGamesCard .title {
-    margin-top: 6rem;
-  }
-
-  .homeContent .listGamesCard .games {
-    grid-template-columns: 1fr 1fr 1fr;
-  }
-
-  .homeContent .listGamesCard .games img {
-    border: none;
-    filter: none;
-  }
-
-  .homeContent .listGamesCard .games img:hover {
-    box-shadow: none;
-  }
-
-  .homeContent .listGamesCard .games .btnDel {
-    background-color: #f22323;
-  }
-
-  .homeContent .listGamesCard .games .btnEdit {
-    background-color: var(--primary-color);
-  }
-
-  .editContent {
-    width: 60%;
-    /* Fim do conteúdo Home */
-  }
-}
-
-@media (max-width: 768px) {
-  /* Início do conteúdo Home */
-  .homeContent .listGamesCard {
-    width: 100%;
-    height: 100%;
-    margin-top: 0;
-    margin-bottom: 0;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    border: none;
-    border-radius: none;
-  }
-
-  .homeContent .listGamesCard .title {
-    margin-top: 4rem;
-  }
-
-  .homeContent .listGamesCard .games {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-
-  .homeContent .listGamesCard .games img {
-    border: none;
-    width: 85%;
-    filter: none;
-    margin-left: -5%;
-  }
-
-  .homeContent .listGamesCard .games img:hover {
-    box-shadow: none;
-  }
-
-  /* .homeContent .listGamesCard .games .btnDel {
-    display: none;
-  }
-
-  .homeContent .listGamesCard .games .btnEdit {
-    display: none;
-  } */
-
-  .homeContent .listGamesCard .games .listGames {
-    display: flex;
-    align-items: center;
-    font-size: 0.8rem;
-  }
-
-  .homeContent .listGamesCard .games .listGames .gameImg {
-    text-align: center;
-    width: 40%;
-  }
-
-  .editContent {
-    width: 90%;
-  }
-  /* Fim do conteúdo Home */
-}
-
-/* FIM RESPONSIVIDADE */
