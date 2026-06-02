@@ -31,19 +31,18 @@ const HomeContent = () => {
       <header className={styles.hero}>
         <div className={styles.heroBg} />
         <div className={styles.heroContent}>
-          {/* Logo MaxPokemon */}
-          <img
-            src="/images/maxpokemon_logo.svg"
-            alt="MaxPokemon"
-            className={styles.brandLogo}
-          />
-      
-      
-          <p className={styles.heroSubtitle}>Conheça o mundo de  Pokémon</p>
+          <div className={styles.brandRow}>
+            <img
+              src="/images/maxpokemon_logo.svg"
+              alt="Logo Pokémon"
+              className={styles.brandIcon}
+            />
+            <h1 className={styles.brandTitle}>MaxPokemon</h1>
+          </div>
+
+          <p className={styles.heroSubtitle}>Conheça o mundo de Pokémon</p>
         </div>
       </header>
-
-     
 
       {/* CONTEÚDO */}
       <section className={styles.content}>
@@ -59,7 +58,7 @@ const HomeContent = () => {
           </div>
         )}
 
-       ' {!loading && !error && (
+        {!loading && !error && (
           <div className={styles.pokemonGrid}>
             {filtered.map((p) => (
               <PokemonCard key={p.id} pokemon={p} onClick={setSelected} />
@@ -70,7 +69,7 @@ const HomeContent = () => {
               </p>
             )}
           </div>
-        )}'
+        )}
       </section>
 
       {/* MODAL */}
@@ -80,7 +79,7 @@ const HomeContent = () => {
 
       <footer className={styles.footer}>
         <p>
-          Dados fornecidos pela{" "}
+          Saiba mais em {" "}
           <a href="https://pokeapi.co" target="_blank" rel="noreferrer">PokéAPI</a>
         </p>
       </footer>

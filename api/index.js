@@ -19,26 +19,25 @@ app.use('/', userRoutes);
 
 
 const LISTA_POKEMONS = [
-  { id: 1,   name: "bulbasaur"  },
   { id: 2,   name: "ivysaur"    },
-  { id: 3,   name: "venusaur"   },
-  { id: 4,   name: "charmander" },
-  { id: 5,   name: "charmeleon" },
-  { id: 6,   name: "charizard"  },
   { id: 7,   name: "squirtle"   },
-  { id: 8,   name: "wartortle"  },
-  { id: 9,   name: "blastoise"  },
-  { id: 25,  name: "pikachu"    },
-  { id: 39,  name: "jigglypuff" },
-  { id: 52,  name: "meowth"     },
-  { id: 54,  name: "psyduck"    },
-  { id: 66,  name: "machop"     },
-  { id: 94,  name: "gengar"     },
-  { id: 133, name: "eevee"      },
-  { id: 143, name: "snorlax"    },
-  { id: 150, name: "mewtwo"     },
-  { id: 152, name: "chikorita"  },
+  { id: 4,   name: "charmander" },
+  { id: 3,   name: "venusaur"   },
+  { id: 6,   name: "charizard"  },
   { id: 155, name: "cyndaquil"  },
+  { id: 5,   name: "charmeleon" },
+  { id: 8,   name: "wartortle"  },
+  { id: 25,  name: "pikachu"    },
+  { id: 9,   name: "blastoise"  },
+  { id: 54,  name: "psyduck"    },
+  { id: 143, name: "snorlax"    },
+  { id: 39,  name: "jigglypuff" },
+  { id: 133, name: "eevee"      },
+  { id: 1,   name: "bulbasaur"  },
+  { id: 152, name: "chikorita"  },
+  { id: 52,  name: "meowth"     },
+  { id: 66,  name: "machop"     },
+
 ];
 
 async function fetchPokemonData(name) {
